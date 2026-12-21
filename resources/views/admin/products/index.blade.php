@@ -3,7 +3,7 @@
 <div class = "py-5">
     <div class="mb-3">
         <a href="{{url('products/create')}}" class="btn btn-secondary">
-        أضف منتج جديد 
+        أضف منتج جديد
         </a>
     </div>
     <table class="table">
@@ -18,11 +18,11 @@
     </tr>
   </thead>
   <tbody>
-    @foreach($products as $product)
+    @foreach($products as $key => $product)
     <tr>
-      <th scope="row">1</th>
+      <th scope="row">{{++$key}}</th>
       <td>{{$product->name}}</td>
-      <td>{{$categories[$product->category_id]->name ?? $product->category_id}}</td>
+      <td>{{$product->category->name}}</td>
       <td>{{$product->price}}</td>
       <td>{{$product->quantity}}</td>
       <td>

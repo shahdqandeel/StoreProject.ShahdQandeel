@@ -18,4 +18,10 @@ class FrontController extends Controller
         }
         return view('home.index',compact('products','categories','selectedCategory'));
     }
+
+    public function show($id){
+        $product = Product::findOrFail($id);
+        $category=Category::find($product->category_id);
+        return view('home.show',compact('product','category'));
+    }
 }

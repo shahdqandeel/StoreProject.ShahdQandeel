@@ -12,6 +12,8 @@ Route::post('products/store',[ProductController::class, 'store']);
 Route::get('products/edit/{id}',[ProductController::class, 'edit']);
 Route::get('products/delete/{id}',[ProductController::class, 'destroy']);
 Route::patch('products/update/{id}',[ProductController::class, 'update']);
+Route::get('products/{id}',[FrontController::class,'show']);
+
 
 Route::get('categories',[CategoryController::class, 'index']);
 Route::get('categories/create',[CategoryController::class, 'create']);
@@ -21,5 +23,3 @@ Route::get('categories/delete/{id}',[CategoryController::class, 'destroy']);
 Route::patch('categories/update/{id}',[CategoryController::class, 'update']);
 
 Route::get('/',[FrontController::class,'index']);
-
-

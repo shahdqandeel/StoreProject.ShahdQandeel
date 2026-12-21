@@ -3,7 +3,7 @@
 <div class = "py-3">
     <div class="mb-3">
         <a href="{{url('categories/create')}}" class="btn btn-secondary">
-        أضف صنف جديد 
+        أضف صنف جديد
         </a>
     </div>
     <table class="table">
@@ -15,9 +15,9 @@
     </tr>
   </thead>
   <tbody>
-    @foreach($categories as $category)
+    @foreach($categories as $key => $category)
     <tr>
-      <th scope="row">1</th>
+      <th scope="row">{{++$key}}</th>
       <td>{{$category->name}}</td>
       <td>
         <a href="{{url('categories/delete/'.$category->id)}}" class="btn btn-danger">حذف</a>

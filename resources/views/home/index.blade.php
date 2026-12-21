@@ -62,15 +62,15 @@
         <div class="col-md-4">
             <form action="" method="GET" class="d-flex gap-2">
             <select name="category_id" class="select border-secondary" >
-            <option value="">كل الأصناف</option>    
+            <option value="">كل الأصناف</option>
             @foreach ($categories as $category)
                 <option
                      value="{{$category->id}}"{{($selectedCategory ?? '') == $category->id ? 'selected' : '' }}>{{ $category->name}}
                 </option>
             @endforeach
-            </select> 
-            <button type="submit" class="btn btn-secondary">عرض</button>  
-            </form> 
+            </select>
+            <button type="submit" class="btn btn-secondary">عرض</button>
+            </form>
 
         </div>
 
@@ -84,7 +84,7 @@
 
                 <h2 class="fw-normal">{{$product->name}}</h2>
                 <p>{{$product->description}}</p>
-                <p><a class="btn btn-secondary" href="#">عرض التفاصيل</a></p>
+                <p><a class="btn btn-secondary" href="{{url('products/'.$product->id)}}">عرض التفاصيل</a></p>
             </div><!-- /.col-lg-4 -->
         @endforeach
     </div><!-- /.row -->
