@@ -3,14 +3,19 @@
 namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\Category;
-
+use Illuminate\Support\Facades\Auth;
 
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     public function index(){
-        $products = Product::all();
+        $products = Product::where('user_id',Auth::id())->orderBy('created_at' , 'desc')->paginate(5);
         $categories=Category::all()->keyBy('id');
         return view('admin.products.index',compact('products','categories'));
     }
@@ -22,6 +27,7 @@ class ProductController extends Controller
         $product = new Product;
 
         $product->name = $request->name;
+        $product->user_id = Auth::id();
         $product->quantity = $request->quantity;
         $product->price = $request->price;
         $product->category_id = $request->category;

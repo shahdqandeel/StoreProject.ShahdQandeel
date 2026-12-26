@@ -22,4 +22,10 @@ Route::get('categories/edit/{id}',[CategoryController::class, 'edit']);
 Route::get('categories/delete/{id}',[CategoryController::class, 'destroy']);
 Route::patch('categories/update/{id}',[CategoryController::class, 'update']);
 
+//
 Route::get('/',[FrontController::class,'index']);
+
+//
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

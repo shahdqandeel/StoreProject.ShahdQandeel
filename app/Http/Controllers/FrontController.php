@@ -8,6 +8,7 @@ use App\Models\Category;
 
 class FrontController extends Controller
 {
+    
     public function index(Request $request){
         $categories = Category::all();
         $selectedCategory = $request->get('category_id');
